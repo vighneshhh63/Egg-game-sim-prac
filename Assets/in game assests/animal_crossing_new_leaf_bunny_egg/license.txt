@@ -1,0 +1,8 @@
+Model Information:
+* title:	[Animal Crossing: New Leaf] Bunny Egg
+* source:	https://sketchfab.com/3d-models/animal-crossing-new-leaf-bunny-egg-83275586f9dd4203a0e6931bd0c2f0dd
+* author:	Starlight_lambda64 (https://sketchfab.com/Starlight_lambda64)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works
