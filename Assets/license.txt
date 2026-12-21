@@ -1,0 +1,11 @@
+Model Information:
+* title:	[Free] Simple Cartoon Platformer Pack
+* source:	https://sketchfab.com/3d-models/free-simple-cartoon-platformer-pack-b25da5c882ee42d19b032822dd04e12b
+* author:	SimplePolygon (https://sketchfab.com/SimplePolygon)
+
+Model License:
+* license type:	CC-BY-ND-4.0 (http://creativecommons.org/licenses/by-nd/4.0/)
+* requirements:	Author must be credited. Modified versions can not be distributed. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "[Free] Simple Cartoon Platformer Pack" (https://sketchfab.com/3d-models/free-simple-cartoon-platformer-pack-b25da5c882ee42d19b032822dd04e12b) by SimplePolygon (https://sketchfab.com/SimplePolygon) licensed under CC-BY-ND-4.0 (http://creativecommons.org/licenses/by-nd/4.0/)
