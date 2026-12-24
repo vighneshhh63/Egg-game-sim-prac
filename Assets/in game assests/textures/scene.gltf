@@ -3,46 +3,46 @@
     {
       "bufferView": 2,
       "componentType": 5126,
-      "count": 85,
+      "count": 872,
       "max": [
-        5.969029903411865,
-        13.851699829101563,
-        5.969029903411865
+        0.9958439469337463,
+        0.9852116107940674,
+        1.5150278806686401
       ],
       "min": [
-        -5.969029903411865,
-        0.4564630091190338,
-        -5.969029903411865
+        -0.9909046292304993,
+        -0.9816558361053467,
+        -0.9981468915939331
       ],
       "type": "VEC3"
     },
     {
       "bufferView": 2,
-      "byteOffset": 1020,
+      "byteOffset": 10464,
       "componentType": 5126,
-      "count": 85,
+      "count": 872,
       "max": [
-        0.9974985718727112,
-        1.0,
-        0.9974985718727112
+        0.9890895485877991,
+        0.9987419247627258,
+        0.978091835975647
       ],
       "min": [
-        -0.9974985718727112,
-        -1.0,
-        -0.9974985718727112
+        -0.9946749210357666,
+        -0.9994609951972961,
+        -0.9955698251724243
       ],
       "type": "VEC3"
     },
     {
       "bufferView": 1,
       "componentType": 5126,
-      "count": 85,
+      "count": 872,
       "max": [
         1.0,
-        0.97011798620224
+        1.0000001192092896
       ],
       "min": [
-        0.10000000149011612,
+        0.0,
         0.0
       ],
       "type": "VEC2"
@@ -50,39 +50,39 @@
     {
       "bufferView": 0,
       "componentType": 5125,
-      "count": 450,
+      "count": 900,
       "type": "SCALAR"
     }
   ],
   "asset": {
     "extras": {
-      "author": "Starlight_lambda64 (https://sketchfab.com/Starlight_lambda64)",
-      "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
-      "source": "https://sketchfab.com/3d-models/animal-crossing-new-leaf-bunny-egg-83275586f9dd4203a0e6931bd0c2f0dd",
-      "title": "[Animal Crossing: New Leaf] Bunny Egg"
+      "author": "Sandoot (https://sketchfab.com/Sandoot)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/huevo-low-poly-egg-2ed850abf8914b2b95606b08e95ddd81",
+      "title": "Huevo - Low Poly Egg"
     },
-    "generator": "Sketchfab-16.68.0",
+    "generator": "Sketchfab-0.3.0",
     "version": "2.0"
   },
   "bufferViews": [
     {
       "buffer": 0,
-      "byteLength": 1800,
+      "byteLength": 3600,
       "name": "floatBufferViews",
       "target": 34963
     },
     {
       "buffer": 0,
-      "byteLength": 680,
-      "byteOffset": 1800,
+      "byteLength": 6976,
+      "byteOffset": 3600,
       "byteStride": 8,
       "name": "floatBufferViews",
       "target": 34962
     },
     {
       "buffer": 0,
-      "byteLength": 2040,
-      "byteOffset": 2480,
+      "byteLength": 20928,
+      "byteOffset": 10576,
       "byteStride": 12,
       "name": "floatBufferViews",
       "target": 34962
@@ -90,30 +90,29 @@
   ],
   "buffers": [
     {
-      "byteLength": 4520,
+      "byteLength": 31504,
       "uri": "scene.bin"
-    }
-  ],
-  "images": [
-    {
-      "uri": "textures/Mdl_58_Mtl_m_fg_egg0_baseColor.png"
     }
   ],
   "materials": [
     {
       "doubleSided": true,
-      "name": "Mdl_58_Mtl_m_fg_egg0",
+      "name": "Material.001",
       "pbrMetallicRoughness": {
-        "baseColorTexture": {
-          "index": 0
-        },
-        "metallicFactor": 0.0
+        "baseColorFactor": [
+          0.787222,
+          0.790411,
+          0.800023,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.8232551485568433
       }
     }
   ],
   "meshes": [
     {
-      "name": "VisualMaterial0",
+      "name": "Esfera_Material.001_0",
       "primitives": [
         {
           "attributes": {
@@ -158,42 +157,58 @@
         2
       ],
       "matrix": [
-        1.0,
+        0.009999999776482582,
         0.0,
         0.0,
         0.0,
         0.0,
-        -4.371139006309477e-08,
-        0.999999999999999,
+        0.0,
+        0.009999999776482582,
         0.0,
         0.0,
-        -0.999999999999999,
-        -4.371139006309477e-08,
+        -0.009999999776482582,
+        0.0,
         0.0,
         0.0,
         0.0,
         0.0,
         1.0
       ],
-      "name": "Collada visual scene group"
+      "name": "9598e473c4024778b3aa85aafebf946b.fbx"
     },
     {
       "children": [
         3
       ],
-      "name": "_0_0"
+      "name": "RootNode"
+    },
+    {
+      "children": [
+        4
+      ],
+      "matrix": [
+        100.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.629206793918314e-05,
+        -99.99999999999868,
+        0.0,
+        0.0,
+        99.99999999999868,
+        -1.629206793918314e-05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "name": "Esfera"
     },
     {
       "mesh": 0,
-      "name": "VisualMaterial0"
-    }
-  ],
-  "samplers": [
-    {
-      "magFilter": 9729,
-      "minFilter": 9987,
-      "wrapS": 10497,
-      "wrapT": 10497
+      "name": "Esfera_Material.001_0"
     }
   ],
   "scene": 0,
@@ -203,12 +218,6 @@
       "nodes": [
         0
       ]
-    }
-  ],
-  "textures": [
-    {
-      "sampler": 0,
-      "source": 0
     }
   ]
 }
