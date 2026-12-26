@@ -23,12 +23,24 @@ public class EggTiltController : MonoBehaviour
     [Header("Jump")]
     public float jumpSpeed = 7f;
 
+    [Header("Respawn")]
+    public Transform spawnPoint;         // optional. If empty, the egg returns to where it starts in the scene
+    public float fallLimit = -10f;       // falling below this height (Y) = respawn
+    public GameObject omelet;            // switched off at the start. Appears where the egg dies
+    public float omeletYOffset = -0.4f;  // moves the omelet down to the floor. Adjust to your model
+
     private Rigidbody rb;
     private Vector2 smoothedTilt;
     private bool calibrated;
     private ScreenOrientation lastOrientation;
     private Vector3 refRight, refForward;
     private float lastGroundedTime = -10f;
+
+    private bool isDead;
+    private Vector3 startPosition;
+    private Quaternion startRotation;
+    private Renderer[] eggRenderers;
+    private Collider[] eggColliders;
 
     // ---- sensor (works with old, new or both input systems) ----
 
@@ -67,6 +79,16 @@ public class EggTiltController : MonoBehaviour
         rb.maxAngularVelocity = 30f;     // default 7 is too low for a fast roll
         rb.angularDamping = angularDamping;
 
+        eggRenderers = GetComponentsInChildren<Renderer>();
+        eggColliders = GetComponentsInChildren<Collider>();
+
+        Transform origin = spawnPoint != null ? spawnPoint : transform;
+        startPosition = origin.position;
+        startRotation = origin.rotation;
+
+        if (omelet != null)
+            omelet.SetActive(false);
+
         Screen.orientation = ScreenOrientation.AutoRotation;
         Screen.autorotateToPortrait = false;
         Screen.autorotateToPortraitUpsideDown = false;
@@ -84,11 +106,18 @@ public class EggTiltController : MonoBehaviour
 #endif
     }
 
+    void Update()
+    {
+        // Fell off the level: same as pressing Reset
+        if (!isDead && transform.position.y < fallLimit)
+            Respawn();
+    }
+
     // ---- movement ----
 
     void FixedUpdate()
     {
-        if (!SensorAvailable()) return;
+        if (isDead || !SensorAvailable()) return;
 
         if (Screen.orientation != lastOrientation)   // phone flipped to the other landscape side
         {
@@ -181,10 +210,58 @@ public class EggTiltController : MonoBehaviour
     // Hook to the UI Jump button (OnClick)
     public void Jump()
     {
-        if (rb == null || Time.time - lastGroundedTime > 0.12f) return;
+        if (isDead || rb == null || Time.time - lastGroundedTime > 0.12f) return;
 
         Vector3 v = rb.linearVelocity;
         rb.linearVelocity = new Vector3(v.x, jumpSpeed, v.z);
         lastGroundedTime = -10f;
+    }
+
+    // ---- die and respawn ----
+
+    // Called by a Hazard. The egg is hidden and the omelet appears where it was.
+    public void Die()
+    {
+        if (isDead) return;
+        isDead = true;
+
+        if (omelet != null)
+        {
+            omelet.transform.position = transform.position + new Vector3(0f, omeletYOffset, 0f);
+            omelet.SetActive(true);
+        }
+
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        rb.isKinematic = true;
+        SetEggVisible(false);
+    }
+
+    // Hook to the Reset button (OnClick). Also runs when the egg falls.
+    public void Respawn()
+    {
+        if (rb == null) rb = GetComponent<Rigidbody>();
+
+        if (omelet != null)
+            omelet.SetActive(false);
+
+        rb.isKinematic = false;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        rb.position = startPosition;
+        rb.rotation = startRotation;
+        transform.SetPositionAndRotation(startPosition, startRotation);
+
+        SetEggVisible(true);
+        isDead = false;
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.ResetStars();
+    }
+
+    void SetEggVisible(bool visible)
+    {
+        foreach (Renderer r in eggRenderers) r.enabled = visible;
+        foreach (Collider c in eggColliders) c.enabled = visible;
     }
 }

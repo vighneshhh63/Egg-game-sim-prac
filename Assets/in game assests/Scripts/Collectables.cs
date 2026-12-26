@@ -1,11 +1,11 @@
 using UnityEngine;
 
-// Put on a Star or on the Goal (nest). The object's collider must have "Is Trigger" ticked.
+// Put on every Star, Hazard and Goal. Its collider must have "Is Trigger" ticked.
 public class Collectable : MonoBehaviour
 {
-    public enum Kind { Star, Goal }
+    public enum Kind { Star, Hazard, Goal }
     public Kind kind = Kind.Star;
-    public float spinSpeed = 90f;     // stars spin
+    public float spinSpeed = 90f;
 
     void Update()
     {
@@ -15,17 +15,25 @@ public class Collectable : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.GetComponentInParent<EggTiltController>() == null) return;   // only the egg counts
-        if (GameManager.Instance == null) return;
+        EggTiltController egg = other.GetComponentInParent<EggTiltController>();
+        if (egg == null) return;   // only the egg counts
 
-        if (kind == Kind.Star)
+        switch (kind)
         {
-            gameObject.SetActive(false);          // hide it, the Reset button brings it back
-            GameManager.Instance.RefreshText();
-        }
-        else
-        {
-            GameManager.Instance.NextLevel();
+            case Kind.Star:
+                gameObject.SetActive(false);          // hidden. Reset brings it back
+                if (GameManager.Instance != null)
+                    GameManager.Instance.RefreshText();
+                break;
+
+            case Kind.Hazard:
+                egg.Die();
+                break;
+
+            case Kind.Goal:
+                if (GameManager.Instance != null)
+                    GameManager.Instance.NextLevel();
+                break;
         }
     }
 }
