@@ -35,5 +35,9 @@ public class EggRespawn : MonoBehaviour
         rb.position = startPosition;
         rb.rotation = startRotation;
         transform.SetPositionAndRotation(startPosition, startRotation);
+
+        // Stars come back whenever the egg respawns (Reset button or fall)
+        if (GameManager.Instance != null)
+            GameManager.Instance.ResetStars();
     }
 }
