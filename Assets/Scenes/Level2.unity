@@ -1255,6 +1255,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectable
   kind: 1
+  spin: 0
+  spinAxis: {x: 0, y: 1, z: 0}
   spinSpeed: 90
 --- !u!64 &458861611
 MeshCollider:
@@ -1383,6 +1385,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectable
   kind: 0
+  spin: 1
+  spinAxis: {x: 0, y: 1, z: 0}
   spinSpeed: 90
 --- !u!23 &513846902
 MeshRenderer:
@@ -3097,6 +3101,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectable
   kind: 2
+  spin: 0
+  spinAxis: {x: 0, y: 1, z: 0}
   spinSpeed: 90
 --- !u!65 &1919844959
 BoxCollider:

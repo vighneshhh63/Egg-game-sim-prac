@@ -258,6 +258,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectable
   kind: 0
+  spin: 1
+  spinAxis: {x: 0, y: 1, z: 0}
   spinSpeed: 90
 --- !u!23 &55696391
 MeshRenderer:
@@ -466,6 +468,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectable
   kind: 0
+  spin: 1
+  spinAxis: {x: 0, y: 1, z: 0}
   spinSpeed: 90
 --- !u!23 &102087751
 MeshRenderer:
@@ -1254,7 +1258,8 @@ Transform:
   m_LocalPosition: {x: 70.96, y: 0, z: 28.31}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 669979520}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &458861609
@@ -1290,6 +1295,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectable
   kind: 1
+  spin: 0
+  spinAxis: {x: 0, y: 1, z: 0}
   spinSpeed: 90
 --- !u!64 &458861611
 MeshCollider:
@@ -1418,6 +1425,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectable
   kind: 0
+  spin: 1
+  spinAxis: {x: 0, y: 1, z: 0}
   spinSpeed: 90
 --- !u!23 &513846902
 MeshRenderer:
@@ -1633,13 +1642,13 @@ Transform:
   m_GameObject: {fileID: 669979519}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -129.57, y: 83, z: -200.99997}
-  m_LocalScale: {x: 1297.7999, y: 49.999977, z: 99.999954}
+  m_LocalPosition: {x: 2.5729446, y: 0.83000034, z: 4.8558598}
+  m_LocalScale: {x: 12.977999, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3359673443901308710}
   - {fileID: 458861614}
-  m_Father: {fileID: 6248977543586097259}
+  m_Father: {fileID: 458826519}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &669979522
 BoxCollider:
@@ -1728,9 +1737,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 669979519}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eead9486b16debb4f8725a2420ab61ee, type: 3}
+  m_Script: {fileID: 11500000, guid: 6c0320bbbcaccb24ca675c496950f8dd, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
+  m_EditorClassIdentifier: Assembly-CSharp::Collectable
+  kind: 3
+  spin: 1
+  spinAxis: {x: 0, y: 1, z: 0}
   spinSpeed: 90
 --- !u!1 &786935600
 GameObject:
@@ -2056,6 +2068,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectable
   kind: 0
+  spin: 1
+  spinAxis: {x: 0, y: 1, z: 0}
   spinSpeed: 90
 --- !u!23 &887086777
 MeshRenderer:
@@ -2508,6 +2522,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectable
   kind: 0
+  spin: 1
+  spinAxis: {x: 0, y: 1, z: 0}
   spinSpeed: 90
 --- !u!23 &1153065039
 MeshRenderer:
@@ -3788,6 +3804,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectable
   kind: 2
+  spin: 0
+  spinAxis: {x: 0, y: 1, z: 0}
   spinSpeed: 90
 --- !u!65 &1919844959
 BoxCollider:
@@ -4464,7 +4482,6 @@ Transform:
   - {fileID: 786935601}
   - {fileID: 106796300}
   - {fileID: 7997258636501282096}
-  - {fileID: 669979520}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6531983985808747983
@@ -4500,6 +4517,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectable
   kind: 1
+  spin: 0
+  spinAxis: {x: 0, y: 1, z: 0}
   spinSpeed: 90
 --- !u!64 &6531983985808747985
 MeshCollider:

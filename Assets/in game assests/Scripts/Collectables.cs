@@ -3,14 +3,18 @@ using UnityEngine;
 // Put on every Star, Hazard and Goal. Its collider must have "Is Trigger" ticked.
 public class Collectable : MonoBehaviour
 {
-    public enum Kind { Star, Hazard, Goal }
+    public enum Kind { Star, Hazard, Goal, Spinner }   // Spinner only spins, it does nothing else
     public Kind kind = Kind.Star;
-    public float spinSpeed = 90f;
+
+    [Header("Spin")]
+    public bool spin = false;               // tick to make any kind spin (for example a Star). Spinner always spins
+    public Vector3 spinAxis = Vector3.up;   // which way it turns (0,1,0 = flat spin, 1,0,0 = forward roll)
+    public float spinSpeed = 90f;           // degrees per second
 
     void Update()
     {
-        if (kind == Kind.Star)
-            transform.Rotate(0f, spinSpeed * Time.deltaTime, 0f, Space.World);
+        if (spin || kind == Kind.Spinner)
+            transform.Rotate(spinAxis, spinSpeed * Time.deltaTime, Space.Self);
     }
 
     void OnTriggerEnter(Collider other)
@@ -34,6 +38,8 @@ public class Collectable : MonoBehaviour
                 if (GameManager.Instance != null)
                     GameManager.Instance.NextLevel();
                 break;
+
+                // Kind.Spinner: does nothing when touched
         }
     }
 }
